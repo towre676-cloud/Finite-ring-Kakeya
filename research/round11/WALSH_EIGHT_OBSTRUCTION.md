@@ -68,7 +68,7 @@ Run python research/round11/verify_walsh_eight.py with standard Python 3.10+. It
 
 ## Sharpness and complete extremizer classification
 
-The upper bound (e_D(A)\le16) is **sharp**, even though all eight pair requirements remain impossible. The independent script `verify_walsh_sharpness.py` searches both \(\chi_*\)-halfspaces, \(2\binom{16}{8}=25,740\) eight-point subsets per direction set. For every one of the four sets it finds exactly **12** maximizers of total edge count 16, and verifies that each is an affine three-dimensional subspace of \(\mathbb F_2^5\). Six lie in each halfspace. An example for set 1 is
+The upper bound $e_D(A)\le16$ is **sharp**, even though all eight pair requirements remain impossible. The independent script `verify_walsh_sharpness.py` searches both \(\chi_*\)-halfspaces, \(2\binom{16}{8}=25,740\) eight-point subsets per direction set. For every one of the four sets it finds exactly **12** maximizers of total edge count 16, and verifies that each is an affine three-dimensional subspace of \(\mathbb F_2^5\). Six lie in each halfspace. An example for set 1 is
 
     {0,3,12,15,21,22,25,26}.
 
