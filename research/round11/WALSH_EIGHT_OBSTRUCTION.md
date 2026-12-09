@@ -75,3 +75,33 @@ The upper bound $e_D(A)\le16$ is **sharp**, even though all eight pair requireme
 This is an *exhaustive finite equality-case result* conditional only on the proved Fourier saturation reduction. The script's 25,740 tests are not a second proof of the general Fourier inequality: that inequality is proved algebraically above. The equality classification is stronger geometry, not needed for the four nonexistence conclusions. All 12 maximizers miss the required two cross-halfspace directions, so none satisfies the eight two-pair constraints.
 
 Run `python research/round11/verify_walsh_sharpness.py` after running the 32-character validator. This smaller audit supersedes the need to brute-force 2,629,575 translated sets for the stated obstruction, while the older enumeration remains useful as an independent numerical control.
+
+## Reusable minority-cut strengthening
+
+There is a sharper general inequality for arbitrary required pair counts. Write \(r_d\ge0\) for the required number of pairs of difference \(d\in D\). Retain the unique nontrivial top Walsh character \(\chi_*\) with eigenvalue \(\lambda_*\) and the next largest eigenvalue \(\lambda_2\). Define the number of required cross-halfspace pairs
+
+$$
+R_-=\sum_{\substack{d\in D\\ \chi_*(d)=-1}}r_d.
+$$
+
+Let \(j_{\min}\le\lfloor a/2\rfloor\) be the smallest integer satisfying \(j_{\min}(a-j_{\min})\ge R_-\), if it exists. Such a \(j_{\min}\) must exist for any feasible fibre: if \(j\) of its \(a\) points lie in the minority \(\chi_*\)-halfspace, there are only \(j(a-j)\) unordered cross-halfspace pairs of **any** difference. Moreover, \(F_{\chi_*}=\pm(a-2j)\). The Fourier bound therefore strengthens to
+
+$$
+\boxed{
+2N e_D(A)\le k a^2+\lambda_2(Na-a^2)
+ +(\lambda_*-\lambda_2)(a-2j_{\min})^2 .
+}
+$$
+
+If the set of allowable \(j\) is empty, the requirements are impossible without evaluating eigenvalues. If the top nontrivial eigenvalue has multiplicity greater than one, discard the special halfspace term and use the universal bound \(2Ne_D(A)\le ka^2+\lambda_*(Na-a^2)\). Both branches use only integer arithmetic and \(2^n\) character sums.
+
+For each of the four endgames, the two odd directions demand \(R_-=2+2=4\), so \(j_{\min}=1\), \(|F_{\chi_*}|\le6\) and
+
+$$
+64 e_D(A)\le 8\cdot64+2(192-36)+4\cdot36=968,
+\qquad e_D(A)\le15.
+$$
+
+All eight required directions still demand at least 16 edges. This is a **strict numerical contradiction**, stronger than reasoning only from the equality case at 16. Unlike the earlier four-instance check, the routine \`walsh_cut_oracle.py\` accepts arbitrary \(n,a,D\) and nonnegative required direction multiplicities. \`test_walsh_cut_oracle.py\` checks all 1-, 2-, 3- and 4-point fibres in \(\mathbb F_2^4\) against 17 fixed random direction sets (seed 157), plus four endgame tests and malformed-input rejection. This is an independent small-space soundness control; the displayed theorem is the general proof.
+
+**Integration condition:** The oracle gives a necessary upper bound on each **specified fibre** after the incidence argument has translated ring lifts into direction-pair requirements. It does not directly assert global ring-line coverage. To use it as a SAT cut, emit an exclusion only after validating the fibre size, the support directions, and each minimum \(r_d\) from the original edge-capacity proof. It is intended as a proof-producing auxiliary bound, not a replacement for the unreconciled maximum-11 cases.
