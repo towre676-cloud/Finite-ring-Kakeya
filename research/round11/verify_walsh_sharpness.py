@@ -4,7 +4,7 @@ Four 8-direction Cayley graphs on F2^5; the analytic theorem restricts
 extremizers to the two chi-star halfspaces, leaving 2*C(16,8) tests.
 """
 from itertools import combinations
-from verify_walsh_eight import DIRECTIONS, dot_sign
+from verify_walsh_eight import DIRECTIONS, sign as dot_sign
 
 
 def classify():
