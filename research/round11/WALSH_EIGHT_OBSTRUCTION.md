@@ -65,3 +65,13 @@ Each row defines an invertible \(\mathbb F_2\)-linear map carrying set 1 to the 
 ## Replay and limits
 
 Run python research/round11/verify_walsh_eight.py with standard Python 3.10+. It checks the eigenvalue histogram, the distinguished character and its two odd directions, each invertible linear transport, and the exact bound. The earlier full brute-force audit checked 2,629,575 translated eight-point sets and found a stronger numerical maximum of six qualifying directions. The present analytic lemma asserts only that all eight cannot qualify; **that is sufficient to contradict each of the final four records**. Keep the brute check for independent validation; do not confuse this lemma with closure of the remaining 30 profile cells or a general 94-point theorem.
+
+## Sharpness and complete extremizer classification
+
+The upper bound (e_D(A)\le16) is **sharp**, even though all eight pair requirements remain impossible. The independent script `verify_walsh_sharpness.py` searches both \(\chi_*\)-halfspaces, \(2\binom{16}{8}=25,740\) eight-point subsets per direction set. For every one of the four sets it finds exactly **12** maximizers of total edge count 16, and verifies that each is an affine three-dimensional subspace of \(\mathbb F_2^5\). Six lie in each halfspace. An example for set 1 is
+
+    {0,3,12,15,21,22,25,26}.
+
+This is an *exhaustive finite equality-case result* conditional only on the proved Fourier saturation reduction. The script's 25,740 tests are not a second proof of the general Fourier inequality: that inequality is proved algebraically above. The equality classification is stronger geometry, not needed for the four nonexistence conclusions. All 12 maximizers miss the required two cross-halfspace directions, so none satisfies the eight two-pair constraints.
+
+Run `python research/round11/verify_walsh_sharpness.py` after running the 32-character validator. This smaller audit supersedes the need to brute-force 2,629,575 translated sets for the stated obstruction, while the older enumeration remains useful as an independent numerical control.
